@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — How Does It Work? Upload Agent</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.65;
+         max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .sub { color: #777; margin-top: 0; }
+  a { color: #1a73e8; }
+  ul { padding-left: 1.25rem; }
+  code { font-size: .92em; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .9rem; color: #777; }
+</style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="sub">How Does It Work? Upload Agent · Last updated December 15, 2026</p>
+
+  <p>
+    How Does It Work? Upload Agent (“the tool”) is a personal, locally run application used
+    solely by its owner on their own computer to upload videos to the owner's own YouTube
+    channel. It has no public users, no hosted backend, and no server that receives data.
+  </p>
+
+  <h2>Information the tool accesses</h2>
+  <p>When the owner authorises the tool with Google, it receives:</p>
+  <ul>
+    <li><strong>Google OAuth credentials</strong> — an access token and a refresh token, plus the
+        OAuth client identifier and secret associated with the tool's Google Cloud project.</li>
+    <li><strong>Basic YouTube channel information</strong> — the channel ID and channel title of
+        the channel the owner selects during consent, used to verify the correct channel before
+        uploading.</li>
+  </ul>
+  <p>
+    The tool does not read the owner's email, contacts, viewing history, subscribers, or any
+    other Google account data. It does not collect, store, or process data about any other
+    person.
+  </p>
+
+  <h2>How the information is stored</h2>
+  <p>All data stays on the owner's computer:</p>
+  <ul>
+    <li><code>.secrets/client_secret.json</code> — the Google OAuth desktop client credentials.</li>
+    <li><code>.secrets/youtube-token.json</code> — the OAuth token (access token, refresh token,
+        scopes, expiry) written by the local <code>upload.py auth</code> command.</li>
+    <li><code>.secrets/channel.json</code> — the authorised channel's ID, title and authorisation
+        timestamp.</li>
+  </ul>
+  <p>
+    The <code>.secrets/</code> folder is listed in <code>.gitignore</code> and is not committed
+    to or published in the project's source repository. No credentials or personal data are
+    transmitted to any server other than Google's own OAuth and YouTube Data API endpoints.
+  </p>
+
+  <h2>How the information is used</h2>
+  <ul>
+    <li>To authenticate the owner with the YouTube Data API.</li>
+    <li>To upload the owner's videos to the owner's own YouTube channel.</li>
+    <li>To confirm the authorised channel and check an uploaded video's processing status.</li>
+  </ul>
+  <p>
+    The data is never sold, rented, shared, or disclosed to third parties. It is not used for
+    advertising or profiling. No analytics or tracking is included in this website.
+  </p>
+
+  <h2>Google API Services User Data Policy</h2>
+  <p>
+    The tool's use of information received from Google APIs adheres to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
+    Services User Data Policy</a>, including the Limited Use requirements. Google user data is
+    used only to provide the upload functionality described above.
+  </p>
+
+  <h2>Data retention and deletion</h2>
+  <p>
+    The owner can revoke the tool's access at any time from
+    <a href="https://myaccount.google.com/permissions">Google Account → Security → Third-party
+    apps with account access</a>, and can delete the stored credentials at any time by removing
+    the local <code>.secrets/</code> folder. Revoking access immediately invalidates the refresh
+    token.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    Any changes will be posted on this page with an updated date.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy can be sent to:
+    <a href="mailto:jaikathuria76@gmail.com">jaikathuria76@gmail.com</a>.
+  </p>
+
+  <footer>
+    <a href="index.html">Back to home</a> · Last updated December 15, 2026
+  </footer>
+</body>
+</html>

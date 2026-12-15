@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does It Work? Upload Agent</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.65;
+         max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 1.9rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .sub { color: #777; margin-top: 0; }
+  a { color: #1a73e8; }
+  ul { padding-left: 1.25rem; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #8884; font-size: .9rem; color: #777; }
+</style>
+</head>
+<body>
+  <h1>How Does It Work? Upload Agent</h1>
+  <p class="sub">A personal, locally run YouTube upload agent</p>
+
+  <p>
+    This is a private, single-user tool that runs entirely on its owner's computer.
+    It produces short vertical videos and uploads them to the owner's own YouTube
+    channel, <strong>How Does It Work?</strong>. There are no public users, no
+    sign-up, and no hosted backend or server.
+  </p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Runs a local Python script (<code>tools/youtube/upload.py</code>) on the owner's computer.</li>
+    <li>Connects to the YouTube Data API v3 with the owner's Google OAuth consent.</li>
+    <li>Uploads completed videos to the owner's own channel with a title, description, tags,
+        privacy setting and optional thumbnail.</li>
+    <li>Reads back basic channel and video status to confirm the upload succeeded.</li>
+  </ul>
+
+  <h2>Google API access</h2>
+  <p>The tool requests two OAuth scopes, both used only for the owner's own channel:</p>
+  <ul>
+    <li><code>https://www.googleapis.com/auth/youtube.upload</code> — to upload videos to the
+        owner's channel.</li>
+    <li><code>https://www.googleapis.com/auth/youtube.readonly</code> — to confirm which channel
+        was authorised and to check processing status after upload.</li>
+  </ul>
+  <p>
+    OAuth credentials are stored only in a local <code>.secrets/</code> folder on the owner's
+    computer and are excluded from version control. No data is sent anywhere else.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>
+    Read the full <a href="privacy.html">Privacy Policy</a>, which explains what the tool stores
+    locally and how to revoke access.
+  </p>
+
+  <footer>
+    Personal project · Last updated December 15, 2026
+  </footer>
+</body>
+</html>
